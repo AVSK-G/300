@@ -194,16 +194,38 @@ canvas{
 
 <script>
 let unlocked = false;
+let hindiVoice = null;
+
+function loadVoices(){
+  const voices = speechSynthesis.getVoices();
+  hindiVoice = voices.find(v => v.lang === "hi-IN") ||
+               voices.find(v => v.lang && v.lang.startsWith("hi")) ||
+               voices.find(v => v.lang === "en-IN") ||
+               voices[0] || null;
+}
+if(window.speechSynthesis){
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
 
 function ensureSpeechUnlocked(){
-  if(window.speechSynthesis && !unlocked){
+  if(!window.speechSynthesis) return;
+  speechSynthesis.resume();
+  if(!unlocked){
     unlocked = true;
-    const u = new SpeechSynthesisUtterance(" ");
-    u.volume = 0.01; // 🔥 safer
+    loadVoices();
+    const u = new SpeechSynthesisUtterance("नमस्ते");
+    u.lang = "hi-IN";
+    if(hindiVoice) u.voice = hindiVoice;
+    u.volume = 1;
+    u.rate = 0.9;
     speechSynthesis.speak(u);
   }
 }
 
+document.addEventListener("pointerdown", ensureSpeechUnlocked);
+document.addEventListener("touchstart", ensureSpeechUnlocked);
+  
 
 </script>
 <script>
@@ -487,6 +509,8 @@ function speakHelp(text){
 
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "hi-IN";
+  if(hindiVoice) u.voice = hindiVoice;
+  speechSynthesis.resume();
   u.rate = 0.9;
   u.pitch = 1.1;
 
@@ -869,6 +893,8 @@ function speak(){
 
   const u = new SpeechSynthesisUtterance(bol);
   u.lang = "hi-IN";
+  if(hindiVoice) u.voice = hindiVoice;
+  speechSynthesis.resume();
   u.rate = 0.9;
   u.pitch = 1.1;
 
@@ -883,6 +909,8 @@ function speakText(text){
 
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "hi-IN";
+  if(hindiVoice) u.voice = hindiVoice;
+  speechSynthesis.resume();
   u.rate = 0.9;
   u.pitch = 1.1;
 
