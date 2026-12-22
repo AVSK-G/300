@@ -138,7 +138,7 @@ canvas{
   <button id="nameBtn">Name</button>  
   <div id="planInfo">Free Trial</div>  
   <a id="helpBtn" target="_blank">🆘 Help</a> 
-  <button id="openBtn" onclick="openSameApp()" style="background:#fff;color:#4CAF50;border:none;border-radius:6px;padding:4px 10px;font-weight:bold">App खोलें</button>
+ 
 </div>  <!-- ===== MODES ===== -->  <div id="modes">  
   <button onclick="setMode('vyanjan')">व्यंजन</button>  
   <button onclick="setMode('swar')">स्वर</button>  
@@ -194,9 +194,6 @@ canvas{
 >
 
 <script>
-  function openSameApp(){
-  window.location.href = "https://avsk-g.github.io/300/?v=" + Date.now();
-}
 let unlocked = false;
 let hindiVoice = null;
 
