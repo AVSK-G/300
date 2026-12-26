@@ -1,5 +1,5 @@
 /* ===== VERSION ===== */
-const CACHE_VERSION = "v13";
+const CACHE_VERSION = "v14";
 const CACHE_NAME = "300-cache-" + CACHE_VERSION;
 
 /* ===== FILES TO CACHE ===== */
