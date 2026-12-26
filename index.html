@@ -233,9 +233,9 @@ function bolo(text){
 }
 
   setTimeout(() => {
-  alert('आवाजें: ' + speechSynthesis.getVoices().length);
+  alert('जाँच चली, बोलने वाला है: ' + (!!window.speechSynthesis) +
+        ', आवाजें: ' + (window.speechSynthesis ? speechSynthesis.getVoices().length : 'नहीं'));
 }, 2000);
-
 document.addEventListener("pointerdown", ensureSpeechUnlocked);
 document.addEventListener("touchstart", ensureSpeechUnlocked);
   
