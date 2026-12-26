@@ -232,10 +232,6 @@ function bolo(text){
   speechSynthesis.speak(boli);
 }
 
-  setTimeout(() => {
-  alert('जाँच चली, बोलने वाला है: ' + (!!window.speechSynthesis) +
-        ', आवाजें: ' + (window.speechSynthesis ? speechSynthesis.getVoices().length : 'नहीं'));
-}, 2000);
 document.addEventListener("pointerdown", ensureSpeechUnlocked);
 document.addEventListener("touchstart", ensureSpeechUnlocked);
   
@@ -883,9 +879,14 @@ function playFlipAndSpeak(){
 
 /* ================= VOICE ================= */
 function speak(){
-  const it = DATA[mode][index];
-  const name = child ? child + " " : "";
-  bolo(name + it.voice + " बनाओ");
+  const num = String(index + 1).padStart(3, "0");
+  const file = "audio/" + mode + "-" + num + ".mp3";
+  if(window.awazAudio){ window.awazAudio.pause(); }
+  window.awazAudio = new Audio(file);
+  window.awazAudio.play().catch(() => {
+    const it = DATA[mode][index];
+    bolo(it.voice + " बनाओ");
+  });
 }
 
 function speakText(text){
