@@ -218,17 +218,24 @@ function ensureSpeechUnlocked(){
 function bolo(text){
   if(!window.speechSynthesis) return;
   loadVoices();
-  speechSynthesis.cancel();
-  setTimeout(() => {
-    boli = new SpeechSynthesisUtterance(text);
-    boli.lang = "hi-IN";
-    if(hindiVoice) boli.voice = hindiVoice;
-    boli.rate = 0.9;
-    boli.pitch = 1.1;
-    speechSynthesis.resume();
-    speechSynthesis.speak(boli);
-  }, 80);
+  if(speechSynthesis.speaking || speechSynthesis.pending){
+    speechSynthesis.cancel();
+  }
+  boli = new SpeechSynthesisUtterance(text);
+  boli.lang = "hi-IN";
+  if(hindiVoice) boli.voice = hindiVoice;
+  boli.rate = 0.9;
+  boli.pitch = 1.1;
+  boli.onend = () => { boli = null; };
+  boli.onerror = () => { boli = null; };
+  speechSynthesis.resume();
+  speechSynthesis.speak(boli);
 }
+
+  setTimeout(() => {
+  const n = speechSynthesis.getVoices().length;
+  document.getElementById('planInfo').textContent = 'आवाजें: ' + n;
+}, 2000);
 
 document.addEventListener("pointerdown", ensureSpeechUnlocked);
 document.addEventListener("touchstart", ensureSpeechUnlocked);
