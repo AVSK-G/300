@@ -194,8 +194,8 @@ canvas{
 >
 
 <script>
-let unlocked = false;
 let hindiVoice = null;
+let boli = null;
 
 function loadVoices(){
   const voices = speechSynthesis.getVoices();
@@ -211,17 +211,23 @@ if(window.speechSynthesis){
 
 function ensureSpeechUnlocked(){
   if(!window.speechSynthesis) return;
+  loadVoices();
   speechSynthesis.resume();
-  if(!unlocked){
-    unlocked = true;
-    loadVoices();
-    const u = new SpeechSynthesisUtterance("नमस्ते");
-    u.lang = "hi-IN";
-    if(hindiVoice) u.voice = hindiVoice;
-    u.volume = 1;
-    u.rate = 0.9;
-    speechSynthesis.speak(u);
-  }
+}
+
+function bolo(text){
+  if(!window.speechSynthesis) return;
+  loadVoices();
+  speechSynthesis.cancel();
+  setTimeout(() => {
+    boli = new SpeechSynthesisUtterance(text);
+    boli.lang = "hi-IN";
+    if(hindiVoice) boli.voice = hindiVoice;
+    boli.rate = 0.9;
+    boli.pitch = 1.1;
+    speechSynthesis.resume();
+    speechSynthesis.speak(boli);
+  }, 80);
 }
 
 document.addEventListener("pointerdown", ensureSpeechUnlocked);
@@ -503,19 +509,7 @@ let helpLastSpoken = 0;
 let helpReachedTen = false;  
 
 function speakHelp(text){
-  ensureSpeechUnlocked();
-  if(!window.speechSynthesis) return;
-
-  speechSynthesis.cancel();
-
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "hi-IN";
-  if(hindiVoice) u.voice = hindiVoice;
-  speechSynthesis.resume();
-  u.rate = 0.9;
-  u.pitch = 1.1;
-
-  speechSynthesis.speak(u);
+  bolo(text);
 }
 
 function stopHelpAll(){  
@@ -881,41 +875,15 @@ function playFlipAndSpeak(){
   speak();  
 }  
 
-/* ================= VOICE ================= */  
+/* ================= VOICE ================= */
 function speak(){
-  ensureSpeechUnlocked();
-  if(!window.speechSynthesis) return;
-
-  speechSynthesis.cancel();
-
   const it = DATA[mode][index];
   const name = child ? child + " " : "";
-  const bol = name + it.voice + " बनाओ";
-
-  const u = new SpeechSynthesisUtterance(bol);
-  u.lang = "hi-IN";
-  if(hindiVoice) u.voice = hindiVoice;
-  speechSynthesis.resume();
-  u.rate = 0.9;
-  u.pitch = 1.1;
-
-  speechSynthesis.speak(u);
+  bolo(name + it.voice + " बनाओ");
 }
 
 function speakText(text){
-  ensureSpeechUnlocked();
-  if(!window.speechSynthesis) return;
-
-  speechSynthesis.cancel();
-
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "hi-IN";
-  if(hindiVoice) u.voice = hindiVoice;
-  speechSynthesis.resume();
-  u.rate = 0.9;
-  u.pitch = 1.1;
-
-  speechSynthesis.speak(u);
+  bolo(text);
 }
 
 /* ========= FINAL DRAW + SAVE + PAGE SYSTEM (STABLE) ========= */  
