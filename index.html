@@ -233,8 +233,7 @@ function bolo(text){
 }
 
   setTimeout(() => {
-  const n = speechSynthesis.getVoices().length;
-  document.getElementById('planInfo').textContent = 'आवाजें: ' + n;
+  alert('आवाजें: ' + speechSynthesis.getVoices().length);
 }, 2000);
 
 document.addEventListener("pointerdown", ensureSpeechUnlocked);
