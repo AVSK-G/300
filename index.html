@@ -1,5 +1,5 @@
 <!DOCTYPE html>  
-<html lang="hi">  
+<html lang="hi"> 
 <head>  
 <meta charset="UTF-8">  
 <meta name="viewport" content="width=device-width, initial-scale=1.0">  
@@ -31,11 +31,33 @@ body{display:flex;flex-direction:column;background:#fff}
   padding:6px 10px;  
   display:flex;align-items:center;gap:8px  
 }  
-#nameBtn,#helpBtn{  
-  background:#fff;color:#4CAF50;  
-  border:none;border-radius:6px;  
-  padding:4px 10px;font-weight:bold  
-}  
+#brand,#helpBtn{
+  background:#fff;color:#4CAF50;
+  border:none;border-radius:6px;
+  padding:4px 12px;font-weight:bold
+}
+#brand{font-size:20px;letter-spacing:1px}
+#brand .a{color:#E53935}
+#brand .ek{color:#1E88E5}
+#brand .ka{color:#43A047}
+.devNum{font-size:30px;font-weight:bold;letter-spacing:2px;color:#1B5E20;margin:6px 0}
+.devLine{color:#9E9E9E;font-size:12px}
+.devSmall{font-size:10px;letter-spacing:3px;color:#757575;margin-top:6px}
+.devName{font-size:22px;font-weight:bold;color:#333;letter-spacing:1px}
+#helpBox{
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(0,0,0,.5);
+  display:none;align-items:center;justify-content:center
+}
+#helpCard{
+  background:#e8f5e9;border-radius:14px;
+  padding:24px 30px;text-align:center;max-width:85%
+}
+#helpCard button{
+  margin-top:16px;border:none;border-radius:8px;
+  padding:10px 22px;font-size:15px;
+  background:#4CAF50;color:#fff;font-weight:bold
+     }
 #planInfo{  
   flex:1;  
   text-align:center;  
@@ -135,7 +157,7 @@ canvas{
   right:0;  
 }  
 </style>  </head>  <body>  <!-- ===== TOP ===== -->  <div id="top">  
-  <button id="nameBtn">Name</button>  
+  <div id="brand"><span class="a">A</span><span class="ek">1</span><span class="ka">क</span></div> 
   <div id="planInfo">Free Trial</div>  
   <a id="helpBtn" target="_blank">🆘 Help</a> 
  
@@ -170,13 +192,25 @@ canvas{
     </p>  
   </div>    <div id="contact">  
     <p><b>Activation Code के लिए संपर्क करें</b></p>  
-    <button class="call" onclick="callNow()">📞 Call करें</button>  
-    <button class="wa" onclick="waNow()">💬 WhatsApp करें</button>  
+        <div class="devNum">63939 98216</div>
+    <div class="devLine">—— ✦ ——</div>
+    <div class="devSmall">DESIGNED &amp; DEVELOPED BY</div>
+    <div class="devName">Abhishek</div>
   </div>    <div style="text-align:center">  
     <input id="code" placeholder="Activation Code (12 अक्षर)"><br><br>  
     <button onclick="activate()">Activate</button>  
   </div>  
 </div>
+  <div id="helpBox">
+  <div id="helpCard">
+    <p><b>सहायता के लिए संपर्क करें</b></p>
+    <div class="devNum">63939 98216</div>
+    <div class="devLine">—— ✦ ——</div>
+    <div class="devSmall">DESIGNED &amp; DEVELOPED BY</div>
+    <div class="devName">Abhishek</div>
+    <button onclick="document.getElementById('helpBox').style.display='none'">बंद करें</button>
+  </div>
+  </div>
 <input id="yesBox"
   placeholder="YES लिखें"
   style="
@@ -489,17 +523,6 @@ const DPR=window.devicePixelRatio||1;
 let mode="vyanjan",index=0;  
 let appStarting = true;  
 
-/* ================= NAME ================= */  
-let child=localStorage.getItem("CHILD")||"";  
-nameBtn.innerText=child||"Name";  
-nameBtn.onclick=()=>{  
-  const n=prompt("बच्चे का नाम",child);  
-  if(n){  
-    child=n.trim();  
-    localStorage.setItem("CHILD",child);  
-    nameBtn.innerText=child;  
-  }  
-};  
 
 /* ================= HELP (FINAL LONG PRESS CALL – FIXED) ================= */  
 
@@ -556,7 +579,7 @@ helpBtn.addEventListener("pointerup", ()=>{
   stopHelpAll();  
 
   if(total >= 10){  
-    window.location.href = "tel:6393998216";  
+        document.getElementById("helpBox").style.display = "flex";
   }  
 });  
 
