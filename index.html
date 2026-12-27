@@ -511,7 +511,7 @@ let helpLastSpoken = 0;
 let helpReachedTen = false;  
 
 function speakHelp(text){
-  bolo(text);
+  speakText(text);
 }
 
 function stopHelpAll(){  
@@ -889,10 +889,35 @@ function speak(){
   });
 }
 
-function speakText(text){
-  bolo(text);
-}
+const AWAZ = {};
+[['rang',colorNames],['pencil',sizeNames],
+ ['rubber',eraserNames],['design',patternNames]
+].forEach(([p,list]) => list.forEach((n,i) =>
+  AWAZ[n] = p + '-' + String(i+1).padStart(3,'0')));
 
+[
+ 'पेज़ साफ़ हो गया',
+ 'इस मोड की सभी ड्राइंग मिटाने के लिए YES लिखिए',
+ 'कृपया YES लिखें',
+ 'इस मोड की सभी ड्राइंग साफ़ हो गई',
+ 'क्लियर रद्द कर दिया गया',
+ 'सहायता हेतु हेल्प बटन को मिनिमम दस सेकंड तक दबाकर रखें',
+ 'छह','सात','आठ','नौ','दस। अब बटन छोड़ दें',
+ 'रबड़ बंद हो गया'
+].forEach((n,i) => AWAZ[n] = 'msg-' + String(i+1).padStart(3,'0'));
+
+AWAZ['6'] = 'msg-007';
+AWAZ['7'] = 'msg-008';
+AWAZ['8'] = 'msg-009';
+AWAZ['9'] = 'msg-010';
+
+function speakText(text){
+  const f = AWAZ[text];
+  if(!f){ bolo(text); return; }
+  if(window.awazAudio){ window.awazAudio.pause(); }
+  window.awazAudio = new Audio('audio/' + f + '.mp3');
+  window.awazAudio.play().catch(() => bolo(text));
+    }
 /* ========= FINAL DRAW + SAVE + PAGE SYSTEM (STABLE) ========= */  
 /* ===== STORAGE SIZE (BYTES) ===== */  
 function storageSize(){  
