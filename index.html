@@ -34,9 +34,12 @@ body{display:flex;flex-direction:column;background:#fff}
 #brand,#helpBtn{
   background:#fff;color:#4CAF50;
   border:none;border-radius:6px;
-  padding:4px 12px;font-weight:bold
+  padding:4px 12px;font-weight:bold;
+  height:30px;box-sizing:border-box;
+  display:flex;align-items:center;
+  font-size:16px;line-height:1
 }
-#brand{font-size:20px;letter-spacing:1px}
+#brand{font-size:18px;letter-spacing:1px}
 #brand .a{color:#E53935}
 #brand .ek{color:#1E88E5}
 #brand .ka{color:#43A047}
@@ -44,20 +47,29 @@ body{display:flex;flex-direction:column;background:#fff}
 .devLine{color:#9E9E9E;font-size:12px}
 .devSmall{font-size:10px;letter-spacing:3px;color:#757575;margin-top:6px}
 .devName{font-size:22px;font-weight:bold;color:#333;letter-spacing:1px}
-#helpBox{
+#helpPage{
   position:fixed;inset:0;z-index:1000;
-  background:rgba(0,0,0,.5);
-  display:none;align-items:center;justify-content:center
+  background:#fff;display:none;overflow:auto
 }
-#helpCard{
+.hpHead{
+  background:#4CAF50;color:#fff;
+  padding:10px;display:flex;align-items:center;gap:12px;
+  font-size:18px;font-weight:bold
+}
+.hpHead button{
+  background:#fff;color:#4CAF50;border:none;
+  border-radius:6px;padding:6px 14px;
+  font-size:15px;font-weight:bold
+}
+.hpBody{max-width:420px;margin:0 auto;padding:24px 16px 40px;text-align:center}
+.hpBrand{font-size:44px;font-weight:bold;letter-spacing:2px}
+.hpSub{color:#757575;margin:4px 0 20px}
+.hpCard{
   background:#e8f5e9;border-radius:14px;
-  padding:24px 30px;text-align:center;max-width:85%
+  padding:18px;margin:14px 0
 }
-#helpCard button{
-  margin-top:16px;border:none;border-radius:8px;
-  padding:10px 22px;font-size:15px;
-  background:#4CAF50;color:#fff;font-weight:bold
-     }
+.hpText{color:#555;font-size:14px;line-height:1.6}
+.hpStep{text-align:left;color:#333;font-size:15px;line-height:1.6;margin:8px 4px}
 #planInfo{  
   flex:1;  
   text-align:center;  
@@ -191,26 +203,51 @@ canvas{
       ✔ बच्चों के लिए सुरक्षित  
     </p>  
   </div>    <div id="contact">  
-    <p><b>Activation Code के लिए संपर्क करें</b></p>  
-        <div class="devNum">63939 98216</div>
-    <div class="devLine">—— ✦ ——</div>
-    <div class="devSmall">DESIGNED &amp; DEVELOPED BY</div>
+        <p><b>Activation Code के लिए</b></p>
+    <button onclick="document.getElementById('helpPage').style.display='block'"
+      style="width:100%;padding:16px 0;font-size:24px;font-weight:bold;
+             background:#4CAF50;color:#fff;border:none;border-radius:12px">
+      🆘 सहायता
+    </button>
+    <div class="devSmall" style="margin-top:14px">DESIGNED &amp; DEVELOPED BY</div>
     <div class="devName">Abhishek</div>
   </div>    <div style="text-align:center">  
     <input id="code" placeholder="Activation Code (12 अक्षर)"><br><br>  
     <button onclick="activate()">Activate</button>  
   </div>  
 </div>
-  <div id="helpBox">
-  <div id="helpCard">
-    <p><b>सहायता के लिए संपर्क करें</b></p>
-    <div class="devNum">63939 98216</div>
+  <div id="helpPage">
+  <div class="hpHead">
+    <button onclick="document.getElementById('helpPage').style.display='none'">← वापस</button>
+    <span>सहायता</span>
+  </div>
+  <div class="hpBody">
+    <div class="hpBrand"><span style="color:#E53935">A</span><span style="color:#1E88E5">1</span><span style="color:#43A047">क</span></div>
+    <p class="hpSub">बच्चों के लिए सुनकर और देखकर , लिखने और सीखने का ऐप</p>
+
+    <div class="hpCard">
+      <p><b>संपर्क करें</b></p>
+      <div class="devNum">63939 98216</div>
+      <p class="hpText">कॉल या WhatsApp, दोनों इसी नंबर पर</p>
+    </div>
+
+    <div class="hpCard">
+      <p><b>Activation Code कैसे मिलेगा</b></p>
+      <p class="hpStep"><b>1.</b> ऊपर दिए नंबर पर कॉल या WhatsApp करें</p>
+      <p class="hpStep"><b>2.</b> प्लान वाले पेज़ पर दिख रही Activation ID बताएँ</p>
+      <p class="hpStep"><b>3.</b> मिला हुआ Code उसी पेज़ पर डालकर Activate दबाएँ</p>
+    </div>
+
+    <div class="hpCard">
+      <p><b>कोई दिक्कत हो तो</b></p>
+      <p class="hpText">ऐप में कोई गड़बड़ दिखे या कुछ समझ न आए, तो इसी नंबर पर बता दें। आपकी बात से ऐप और अच्छा बनेगा।</p>
+    </div>
+
     <div class="devLine">—— ✦ ——</div>
     <div class="devSmall">DESIGNED &amp; DEVELOPED BY</div>
     <div class="devName">Abhishek</div>
-    <button onclick="document.getElementById('helpBox').style.display='none'">बंद करें</button>
   </div>
-  </div>
+</div>
 <input id="yesBox"
   placeholder="YES लिखें"
   style="
@@ -524,67 +561,10 @@ let mode="vyanjan",index=0;
 let appStarting = true;  
 
 
-/* ================= HELP (FINAL LONG PRESS CALL – FIXED) ================= */  
-
-const helpBtn = document.getElementById("helpBtn");  
-
-let helpTimer = null;  
-let helpStart = 0;  
-let helpLastSpoken = 0;  
-let helpReachedTen = false;  
-
-function speakHelp(text){
-  speakText(text);
-}
-
-function stopHelpAll(){  
-  clearInterval(helpTimer);  
-  helpTimer = null;  
-  speechSynthesis.cancel();  
-}  
-
-helpBtn.addEventListener("pointerdown", e=>{  
-  e.preventDefault();  
-
-  stopHelpAll();  
-
-  helpStart = Date.now();  
-  helpLastSpoken = 0;  
-  helpReachedTen = false;  
-
-  // पहली आवाज  
-  speakHelp("सहायता हेतु हेल्प बटन को मिनिमम दस सेकंड तक दबाकर रखें");  
-
-  helpTimer = setInterval(()=>{  
-    const elapsed = Math.floor((Date.now() - helpStart) / 1000);  
-
-    // 6–9 सेकंड की गिनती  
-    if(elapsed >= 6 && elapsed <= 9 && elapsed !== helpLastSpoken){  
-      helpLastSpoken = elapsed;  
-      speakHelp(elapsed.toString());  
-    }  
-
-    // ठीक 10 सेकंड  
-    if(elapsed === 10 && !helpReachedTen){  
-      helpReachedTen = true;  
-      helpLastSpoken = 10;  
-      speakHelp("दस। अब बटन छोड़ दें");  
-    }  
-
-  }, 200);  
-});  
-
-helpBtn.addEventListener("pointerup", ()=>{  
-  const total = Math.floor((Date.now() - helpStart) / 1000);  
-  stopHelpAll();  
-
-  if(total >= 10){  
-        document.getElementById("helpBox").style.display = "flex";
-  }  
-});  
-
-helpBtn.addEventListener("pointerleave", stopHelpAll);  
-helpBtn.addEventListener("pointercancel", stopHelpAll);  
+/* ================= HELP PAGE ================= */
+document.getElementById("helpBtn").onclick = ()=>{
+  document.getElementById("helpPage").style.display = "block";
+};
 
 /* ================= CANVAS RESIZE (FINAL SAFE) ================= */  
 function resize(){
