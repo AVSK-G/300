@@ -413,9 +413,9 @@ function storageDeleteByPrefix(prefix){
 /* ================= DATA ================= */  
  const DATA={  
   vyanjan: [  
-  { ch:"क", voice:"क" }, { ch:"ख", voice:"ख" }, { ch:"ग", voice:"ग" }, { ch:"घ", voice:"घ" }, { ch:"ङ", voice:"ङ" },  
-  { ch:"च", voice:"च" }, { ch:"छ", voice:"छ" }, { ch:"ज", voice:"ज" }, { ch:"झ", voice:"झ" }, { ch:"ञ", voice:"ञ" },  
-  { ch:"ट", voice:"ट" }, { ch:"ठ", voice:"ठ" }, { ch:"ड", voice:"ड" }, { ch:"ढ", voice:"ढ" }, { ch:"ण", voice:"ण" },  
+  { ch:"क", voice:"क" }, { ch:"ख", voice:"ख" }, { ch:"ग", voice:"ग" }, { ch:"घ", voice:"घ" }, { ch:"ङ", voice:"अंगा" },  
+  { ch:"च", voice:"च" }, { ch:"छ", voice:"छ" }, { ch:"ज", voice:"ज" }, { ch:"झ", voice:"झ" }, { ch:"ञ", voice:"इंया" },  
+  { ch:"ट", voice:"ट" }, { ch:"ठ", voice:"ठ" }, { ch:"ड", voice:"ड" }, { ch:"ढ", voice:"ढ" }, { ch:"ण", voice:"अणा" },  
   { ch:"त", voice:"त" }, { ch:"थ", voice:"थ" }, { ch:"द", voice:"द" }, { ch:"ध", voice:"ध" }, { ch:"न", voice:"न" },  
   { ch:"प", voice:"प" }, { ch:"फ", voice:"फ" }, { ch:"ब", voice:"ब" }, { ch:"भ", voice:"भ" }, { ch:"म", voice:"म" },  
   { ch:"य", voice:"य" }, { ch:"र", voice:"र" }, { ch:"ल", voice:"ल" }, { ch:"व", voice:"व" },  
@@ -623,7 +623,7 @@ let currentTool = "pen"; // pen | color | pattern | eraser
 const eraserSizes = [12, 20, 30, 45];  
 let eraserSizeIndex = 1;  
 
-const colors=["#e53935","#43a047","#fdd835","#fb8c00","#8e24aa","#6d4c41","#000000","#ffffff","#757575","#26c6da","#d81b60","#7cb342","#c0ca33","#ff7043","#5e35b1","#00897b","#f06292","#90a4ae","#a1887f","#FFD700","#C9B037","#E6BE8A","#C0C0C0","#BFC1C2","#8E8E93","#CD7F32","#B87333","#1e88e5"];  
+const colors=["#e53935","#43a047","#fdd835","#fb8c00","#8e24aa","#6d4c41","#000000","#ffffff","#757575","#26c6da","#d81b60","#7cb342","#c0ca33","#ff7043","#5e35b1","#00897b","#f06292","#90a4ae","#a1887f","#1e88e5","#FFD700","#C9B037","#E6BE8A","#C0C0C0","#BFC1C2","#8E8E93","#CD7F32","#B87333"];
 let colorIndex=0;  
 const sizeNames = [  
   "छोटी पेंसिल",  
@@ -904,16 +904,7 @@ const AWAZ = {};
  'कृपया YES लिखें',
  'इस मोड की सभी ड्राइंग साफ़ हो गई',
  'क्लियर रद्द कर दिया गया',
- 'सहायता हेतु हेल्प बटन को मिनिमम दस सेकंड तक दबाकर रखें',
- 'छह','सात','आठ','नौ','दस। अब बटन छोड़ दें',
- 'रबड़ बंद हो गया'
-].forEach((n,i) => AWAZ[n] = 'msg-' + String(i+1).padStart(3,'0'));
-
-AWAZ['6'] = 'msg-007';
-AWAZ['7'] = 'msg-008';
-AWAZ['8'] = 'msg-009';
-AWAZ['9'] = 'msg-010';
-
+ 
 function speakText(text){
   const f = AWAZ[text];
   if(!f){ bolo(text); return; }
