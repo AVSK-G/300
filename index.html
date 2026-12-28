@@ -903,7 +903,10 @@ const AWAZ = {};
  'इस मोड की सभी ड्राइंग मिटाने के लिए YES लिखिए',
  'कृपया YES लिखें',
  'इस मोड की सभी ड्राइंग साफ़ हो गई',
- 'क्लियर रद्द कर दिया गया',
+ 'क्लियर रद्द कर दिया गया'
+].forEach((n,i) => AWAZ[n] = 'msg-' + String(i+1).padStart(3,'0'));
+
+AWAZ['रबड़ बंद हो गया'] = 'msg-011';
  
 function speakText(text){
   const f = AWAZ[text];
