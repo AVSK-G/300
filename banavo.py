@@ -35,16 +35,12 @@ sandesh = [
 for i, n in enumerate(sandesh, 1):
     kaam.append((f'msg-{i:03d}', n))
 
-# ङ और ञ अकेले गलत बोलता है, इसलिए ऐसे लिखो
-kaam = [(f, 'अङ बनाओ' if f == 'vyanjan-005' else
-            'अञ बनाओ' if f == 'vyanjan-010' else b) for f, b in kaam]
-
 print('कुल फाइलें:', len(kaam))
 
 async def banao():
     for file_naam, bolna in kaam:
         rasta = f'audio/{file_naam}.mp3'
-        if os.path.exists(rasta) and file_naam not in ('vyanjan-005','vyanjan-010'):
+        if os.path.exists(rasta) and file_naam not in ('vyanjan-005','vyanjan-010','vyanjan-015'):
             continue
         tts = edge_tts.Communicate(bolna, 'hi-IN-SwaraNeural', rate='-10%')
         await tts.save(rasta)
