@@ -733,52 +733,6 @@ const TRIAL_MS = 5*60*1000;
 let trialStart = +localStorage.getItem("TRIAL_START") || Date.now();  
 localStorage.setItem("TRIAL_START", trialStart);  
 
-// ===== HIDDEN SECRET =====  
-function _k1(){ return [72,73,78,68,73]; }   // H I N D I  
-function _k2(){ return [64,50,48,50,53]; }   // @2025  
-function _k3(){ return [33,91,42]; }         // noise  
-
-function buildSecret(){  
-  return _k1()  
-    .concat(_k3())  
-    .concat(_k2())  
-    .map(c=>String.fromCharCode(c))  
-    .join("");  
-}  
-
-// ===== STRONG HASH =====  
-function hash(str){
-
-  let out = "";
-
-  let seed = 2166136261;
-
-  while(out.length < 12){
-
-    for(let i=0;i<str.length;i++){
-      seed ^= str.charCodeAt(i);
-      seed += (seed<<1)+(seed<<4)+(seed<<7)+(seed<<8)+(seed<<24);
-    }
-
-    out += (seed >>> 0).toString(36);
-    seed ^= out.length;
-  }
-
-  return out.slice(0,12).toUpperCase();
-}
-
-// ===== FINAL SECURE CODE (PLAN HIDDEN) =====
-function genCode(planDays){
-
-  const raw =
-    actIdVal +                 // device specific
-    buildSecret() +            // secret
-    planDays +                 // 🔥 PLAN INSIDE (hidden)
-    actIdVal.split("-")[1].slice(0,4);
-
-  return hash(raw).slice(0,12).toUpperCase();
-}
-
 // ===== LICENSE CHECK =====  
 function checkLicense(){  
   const exp = +localStorage.getItem("PLAN_EXP") || 0;  
@@ -794,20 +748,30 @@ function checkLicense(){
 }  
 setInterval(checkLicense,1000);  
 
-function activate(){
+async function activate(){
 
   const val = code.value.trim().toUpperCase();
+  if(!val){ alert("पहले Activation Code डालो"); return; }
 
-  let days = 0;
+  let d;
+  try{
+    const r = await fetch("https://polished-lake-6662.uchitkx.workers.dev/verify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: actIdVal, code: val })
+    });
+    d = await r.json();
+  }catch(e){
+    alert("इंटरनेट चालू करके फिर कोशिश करो");
+    return;
+  }
 
-  if(val === genCode(15)) days = 15;
-  else if(val === genCode(30)) days = 30;
-  else if(val === genCode(365)) days = 365;
-  else{
+  if(!d.ok){
     alert("Invalid Activation Code");
     return;
   }
 
+  const days = d.days;
   const exp = Date.now() + days*24*60*60*1000;
   localStorage.setItem("PLAN_EXP", exp);
 
@@ -818,7 +782,7 @@ function activate(){
     days === 30 ? "1 महीने का प्लान एक्टिव हुआ" :
     "1 साल का प्लान एक्टिव हुआ"
   );
-}
+  }
 
 // ===== CONTACT =====  
 function callNow(){  
